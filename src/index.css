@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/source-sans-3";
+
+@theme {
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-display: "Red Hat Display Variable", system-ui, sans-serif;
+  --color-ink: #011e44;
+  --color-body: #3a4c63;
+  --color-teal: #026762;
+  --color-teal-dark: #014d49;
+  --color-amber: #feb405;
+  --color-line: #d3dce3;
+  --color-mist: #edf4f3;
+}
+
+@layer base {
+  html { scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-body antialiased; font-size: 1.125rem; line-height: 1.6; }
+  h1, h2, h3, h4 { @apply font-display text-ink; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.6rem, 2.9vw, 2.2rem); line-height: 1.18; font-weight: 800; letter-spacing: -0.015em; }
+  h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+  button, select, summary, [type="range"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; border-radius: 4px; }
+  input[type="range"] { accent-color: var(--color-teal); width: 100%; height: 1.75rem; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-2.5 font-display text-base font-bold transition-colors; }
+  .btn-main { @apply bg-teal text-white hover:bg-teal-dark; }
+  .btn-line { @apply border border-ink/30 bg-white text-ink hover:border-ink hover:bg-mist; }
+  .link { @apply font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal; }
+  .field { @apply min-h-12 w-full rounded-md border border-ink/40 bg-white px-3.5 py-2 text-ink placeholder:text-body/80; }
+  .num { @apply font-display font-extrabold text-ink; font-variant-numeric: tabular-nums; }
+  .note { @apply border-l-4 border-amber bg-[#fff6dd] px-5 py-4 text-ink; }
+  .prose p + p { @apply mt-4; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print { header, footer, .no-print { display: none !important; } details > * { display: block; } }
